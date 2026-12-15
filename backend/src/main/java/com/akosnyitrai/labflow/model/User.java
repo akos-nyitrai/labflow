@@ -8,8 +8,8 @@ public class User {
     private String lastName;
     private String email;
     private Role role;
-    private boolean active = true;
-    private final Instant createdAt = Instant.now();
+    private boolean active;
+    private final Instant createdAt;
 
     public User(Long id, String firstName, String lastName, String email, Role role) {
         this.id = id;
@@ -17,6 +17,18 @@ public class User {
         this.lastName = lastName;
         this.email = email;
         this.role = role;
+        this.active = true;
+        this.createdAt = Instant.now();
+    }
+
+    public User(Long id, User original) {
+        this.id = id;
+        this.firstName = original.getFirstName();
+        this.lastName = original.getLastName();
+        this.email = original.getEmail();
+        this.role = original.getRole();
+        this.active = original.isActive();
+        this.createdAt = original.getCreatedAt();
     }
 
     public Long getId() {
