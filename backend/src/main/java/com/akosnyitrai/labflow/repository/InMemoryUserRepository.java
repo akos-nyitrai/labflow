@@ -1,12 +1,14 @@
 package com.akosnyitrai.labflow.repository;
 
 import com.akosnyitrai.labflow.model.User;
+import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+@Repository
 public class InMemoryUserRepository implements UserRepository{
     private final Map<Long, User> users = new HashMap<>();
     private long nextId = 1L;
@@ -47,5 +49,10 @@ public class InMemoryUserRepository implements UserRepository{
     @Override
     public long count() {
         return users.size();
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return users.values().stream().anyMatch(u -> u.getEmail().equalsIgnoreCase(email));
     }
 }
