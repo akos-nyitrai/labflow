@@ -189,4 +189,33 @@ public class InMemoryUserRepositoryTest {
         User savedUser = userRepository.save(testUser);
         assertFalse(savedUser.isActive());
     }
+
+    @Test
+    void shouldReturnTrueWhenEmailExists() {
+        userRepository.save(testUser);
+
+        assertTrue(userRepository.existsByEmail("akos@example.com"));
+    }
+
+    @Test
+    void shouldReturnFalseWhenEmailDoesNotExist() {
+        userRepository.save(testUser);
+
+        assertFalse(userRepository.existsByEmail("jane@example.com"));
+    }
+
+    @Test
+    void shouldFindEmailIgnoringCase() {
+        userRepository.save(testUser);
+
+        User upperCaseUser = new User(
+                null,
+                "AKOS",
+                "NYITRAI",
+                "AKOS@EXAMPLE.COM",
+                Role.ADMIN
+        );
+
+        assertTrue(userRepository.existsByEmail(upperCaseUser.getEmail()));
+    }
 }
