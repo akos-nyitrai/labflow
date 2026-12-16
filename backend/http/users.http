@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:8080
+
+### Check application health
+GET {{baseUrl}}/api/health
+
+### Retrieve all users
+GET {{baseUrl}}/api/users
+
+### Retrieve user by ID
+GET {{baseUrl}}/api/users/1
+
+### Register first user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Akos",
+  "lastName": "Nyitrai",
+  "email": "akos@example.com"
+}
+
+### Register second user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "email": "jane@example.com"
+}
+
+### Attempt duplicate registration
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Duplicate",
+  "lastName": "User",
+  "email": "AKOS@example.com"
+}
+
+### Invalid user ID
+GET {{baseUrl}}/api/users/hello
+
+### Deactivate user
+PATCH {{baseUrl}}/api/users/1/deactivate
+
+### Activate user
+PATCH {{baseUrl}}/api/users/1/activate
+
+### Delete user
+DELETE {{baseUrl}}/api/users/1
+
+### Retrieve deleted user
+GET {{baseUrl}}/api/users/1
