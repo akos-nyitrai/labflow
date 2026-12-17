@@ -1,6 +1,8 @@
 package com.akosnyitrai.labflow.controller;
 
 import com.akosnyitrai.labflow.dto.CreateUserRequest;
+import com.akosnyitrai.labflow.dto.UserResponse;
+import com.akosnyitrai.labflow.mapper.UserMapper;
 import com.akosnyitrai.labflow.model.User;
 import com.akosnyitrai.labflow.service.UserService;
 import org.springframework.http.HttpStatus;
@@ -13,23 +15,27 @@ import java.util.List;
 @RequestMapping("/api/users")
 public class UserController {
     private final UserService userService;
+    private final UserMapper userMapper;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService,  UserMapper userMapper) {
         this.userService = userService;
+        this.userMapper = userMapper;
     }
 
     @GetMapping
-    public List<User> getUsers() {
-        return userService.getAllUsers();
+    public List<UserResponse> getUsers() {
+        List<User> users = userService.getAllUsers();
+        return users.stream().map(userMapper::toResponse).toList();
     }
 
     @GetMapping("/{id}")
-    public User getUser(@PathVariable Long id) {
-        return userService.getUserById(id);
+    public UserResponse getUser(@PathVariable Long id) {
+        User user = userService.getUserById(id);
+        return userMapper.toResponse(user);
     }
 
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<UserResponse> createUser(@RequestBody CreateUserRequest request) {
         User createdUser = userService.registerUser(
                 request.firstName(),
                 request.lastName(),
@@ -38,7 +44,7 @@ public class UserController {
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(createdUser);
+                .body(userMapper.toResponse(createdUser));
     }
 
     @DeleteMapping("/{id}")
@@ -48,14 +54,14 @@ public class UserController {
     }
 
     @PatchMapping("/{id}/activate")
-    public ResponseEntity<User> activateUser(@PathVariable Long id) {
+    public ResponseEntity<UserResponse> activateUser(@PathVariable Long id) {
         User updatedUser = userService.activateUser(id);
-        return ResponseEntity.ok(updatedUser);
+        return ResponseEntity.ok(userMapper.toResponse(updatedUser));
     }
 
     @PatchMapping("/{id}/deactivate")
-    public ResponseEntity<User> deactivateUser(@PathVariable Long id) {
+    public ResponseEntity<UserResponse> deactivateUser(@PathVariable Long id) {
         User updatedUser = userService.deactivateUser(id);
-        return ResponseEntity.ok(updatedUser);
+        return ResponseEntity.ok(userMapper.toResponse(updatedUser));
     }
 }
