@@ -6,6 +6,7 @@ import com.akosnyitrai.labflow.repository.InMemoryUserRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.platform.commons.annotation.Testable;
 
 import java.util.List;
 
@@ -194,5 +195,96 @@ public class UserServiceTest {
     void shouldThrowWhenActivatingNonExistingUser() {
         assertThrows(IllegalArgumentException.class,
                 () ->  userService.activateUser(999L));
+    }
+
+    @Test
+    void shouldRemoveWhitespaceFromNames() {
+        User registeredUser = userService.registerUser(
+                "  Akos  ",
+                "  Nyitrai  ",
+                "akos@example.com"
+        );
+
+        User result = userService.getUserById(registeredUser.getId());
+        assertEquals("Akos", result.getFirstName());
+        assertEquals("Nyitrai", result.getLastName());
+    }
+
+    @Test
+    void shouldNormalizeEmailToLowerCase() {
+        User registeredUser = userService.registerUser(
+                "Akos",
+                "Nyitrai",
+                "AKOS@EXAMPLE.COM"
+        );
+
+        User result = userService.getUserById(registeredUser.getId());
+        assertEquals("akos@example.com", result.getEmail());
+    }
+
+    @Test
+    void shouldRejectNullEmail() {
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.registerUser(
+                        "Akos",
+                        "Nyitrai",
+                        null
+                ));
+    }
+
+    @Test
+    void shouldRejectBlankFirstName() {
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.registerUser(
+                        "",
+                        "Nyitrai",
+                        "akos@example.com"
+                ));
+    }
+
+    @Test
+    void shouldRejectBlankLastName() {
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.registerUser(
+                        "Akos",
+                        "",
+                        "akos@example.com"
+                ));
+    }
+
+    @Test
+    void shouldRejectNullFirstName() {
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.registerUser(
+                        null,
+                        "Nyitrai",
+                        "akos@example.com"
+                ));
+    }
+
+    @Test
+    void shouldRejectNullLastName() {
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.registerUser(
+                        "Akos",
+                        null,
+                        "akos@example.com"
+                ));
+    }
+
+    @Test
+    void shouldRejectDuplicateEmailWithWhitespace() {
+        userService.registerUser(
+                "Akos",
+                "Nyitrai",
+                "akos@example.com"
+        );
+
+        assertThrows(IllegalArgumentException.class,
+                () -> userService.registerUser(
+                        "John",
+                        "Doe",
+                        "  akos@example.com  "
+                ));
     }
 }

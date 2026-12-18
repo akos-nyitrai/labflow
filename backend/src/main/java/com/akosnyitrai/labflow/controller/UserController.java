@@ -5,6 +5,7 @@ import com.akosnyitrai.labflow.dto.UserResponse;
 import com.akosnyitrai.labflow.mapper.UserMapper;
 import com.akosnyitrai.labflow.model.User;
 import com.akosnyitrai.labflow.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +36,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponse> createUser(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody CreateUserRequest request) {
         User createdUser = userService.registerUser(
                 request.firstName(),
                 request.lastName(),

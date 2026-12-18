@@ -53,3 +53,162 @@ DELETE {{baseUrl}}/api/users/1
 
 ### Retrieve deleted user
 GET {{baseUrl}}/api/users/1
+
+### Missing first name
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "lastName": "MissingFirst",
+  "email": "missing.first@example.com"
+}
+
+### Missing first name valid version
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Missing",
+  "lastName": "First",
+  "email": "missing.first@example.com"
+}
+
+### Missing last name
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "MissingLast",
+  "email": "missing.last@example.com"
+}
+
+### Missing last name valid version
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Missing",
+  "lastName": "Last",
+  "email": "missing.last@example.com"
+}
+
+### Missing email
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Miss",
+  "lastName": "Email"
+}
+
+### Valid registration after missing email
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Miss",
+  "lastName": "Email",
+  "email": "miss.email@example.com"
+}
+
+### Empty first name
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Empty",
+  "email": "empty@example.com"
+}
+
+### Empty first name valid version
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Not",
+  "lastName": "Empty",
+  "email": "empty@example.com"
+}
+
+### White space last name
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "WhiteSpace",
+  "lastName": "      ",
+  "email": "white@space.com"
+}
+
+### White space last name valid version
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "White",
+  "lastName": "   Space   ",
+  "email": "white@space.com"
+}
+
+### Invalid email format
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Invalid",
+  "lastName": "Email",
+  "email": "invalid.com"
+}
+
+### Valid email format
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Invalid",
+  "lastName": "Email",
+  "email": "valid@example.com"
+}
+
+### Name exceeding 50 characters
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "sbfjdbfkajsfkjabkfjbdsbadjbkjbafldjbfkjasbdkjbfdjfs",
+  "lastName": "Y",
+  "email": "too@long.com"
+}
+
+### Name not exceeding 50 characters
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "sbfjdbfkajsfkjabkfjbdsbadjbkjbafldjbfkjasbdkjbfőpő",
+  "lastName": "Y",
+  "email": "nottoo@long.com"
+}
+
+### Accented name
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Ákos",
+  "lastName": "Nyitray",
+  "email": "akos2@example.com"
+}
+
+### Hyphenated name
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Mary-Kate",
+  "lastName": "O'Connor",
+  "email": "mary@example.com"
+}
+
+
