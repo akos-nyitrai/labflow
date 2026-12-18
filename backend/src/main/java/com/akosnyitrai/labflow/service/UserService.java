@@ -6,6 +6,7 @@ import com.akosnyitrai.labflow.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class UserService {
@@ -20,15 +21,32 @@ public class UserService {
             String lastName,
             String email
     ) {
-        if (userRepository.existsByEmail(email)) {
+
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email is required.");
+        }
+
+        if (firstName == null || firstName.isBlank()) {
+            throw new IllegalArgumentException("First name is required.");
+        }
+
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("Last name is required.");
+        }
+
+        String normalizedFirstName = firstName.strip();
+        String normalizedLastName = lastName.strip();
+        String normalizedEmail = email.toLowerCase(Locale.ROOT).strip();
+
+        if (userRepository.existsByEmail(normalizedEmail)) {
             throw new IllegalArgumentException("Email already exists!");
         }
 
         User newUser = new User(
                 null,
-                firstName,
-                lastName,
-                email,
+                normalizedFirstName,
+                normalizedLastName,
+                normalizedEmail,
                 Role.WORKER
         );
 
