@@ -211,4 +211,112 @@ Content-Type: application/json
   "email": "mary@example.com"
 }
 
+### Get non-existent user
+GET {{baseUrl}}/api/users/999
 
+### Delete non-existent user
+DELETE {{baseUrl}}/api/users/999
+
+### Patch activate non-existent user
+PATCH {{baseUrl}}/api/users/999/activate
+
+### Patch deactivate non-existent user
+PATCH {{baseUrl}}/api/users/999/deactivate
+
+### Post duplicate email Part 1
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Akos",
+  "lastName": "Nyitrai",
+  "email": "akos@example.com"
+}
+
+### Post duplicate email Part 2
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Akos2",
+  "lastName": "Nyitrai2",
+  "email": "akos@example.com"
+}
+
+### Post valid new user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "valid",
+  "lastName": "user",
+  "email": "valid@user.com"
+}
+
+### Get all users
+GET {{baseUrl}}/api/users
+
+### Post invalid all three fields
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": ""
+}
+
+### Post empty JSON object
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{}
+
+### Post invalid email only
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "valid",
+  "lastName": "user",
+  "email": "validuser.com"
+}
+
+### Post both names blank
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": "valid@user.com"
+}
+
+### Get user with invalid id
+GET {{baseUrl}}/api/users/abc
+
+### Delete user with invalid id
+DELETE {{baseUrl}}/api/users/abc
+
+### Patch user with invalid id
+PATCH {{baseUrl}}/api/users/abc/activate
+
+### Post malformed JSON
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Akos",
+  "lastName": "Nyitrai",
+  "email":
+}
+
+### Post with missing request body
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+### Post valid JSON with missing fields
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{}

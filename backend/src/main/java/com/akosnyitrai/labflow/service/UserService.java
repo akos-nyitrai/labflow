@@ -1,5 +1,7 @@
 package com.akosnyitrai.labflow.service;
 
+import com.akosnyitrai.labflow.exception.DuplicateEmailException;
+import com.akosnyitrai.labflow.exception.UserNotFoundException;
 import com.akosnyitrai.labflow.model.Role;
 import com.akosnyitrai.labflow.model.User;
 import com.akosnyitrai.labflow.repository.UserRepository;
@@ -39,7 +41,7 @@ public class UserService {
         String normalizedEmail = email.toLowerCase(Locale.ROOT).strip();
 
         if (userRepository.existsByEmail(normalizedEmail)) {
-            throw new IllegalArgumentException("Email already exists!");
+            throw new DuplicateEmailException();
         }
 
         User newUser = new User(
@@ -60,7 +62,7 @@ public class UserService {
     public User getUserById(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() ->
-                    new IllegalArgumentException("User with id " + id + " not found"));
+                    new UserNotFoundException(id));
     }
 
     public long getUserCount() {
@@ -71,9 +73,7 @@ public class UserService {
         boolean deleted = userRepository.deleteById(id);
 
         if (!deleted) {
-            throw new IllegalArgumentException(
-                    "User with ID " + id + " not found"
-            );
+            throw new UserNotFoundException(id);
         }
     }
 
