@@ -1,5 +1,7 @@
 package com.akosnyitrai.labflow.service;
 
+import com.akosnyitrai.labflow.exception.DuplicateEmailException;
+import com.akosnyitrai.labflow.exception.UserNotFoundException;
 import com.akosnyitrai.labflow.model.Role;
 import com.akosnyitrai.labflow.model.User;
 import com.akosnyitrai.labflow.repository.InMemoryUserRepository;
@@ -58,7 +60,7 @@ public class UserServiceTest {
                 "Akos", "Nyitrai", "akos@example.com"
         );
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(DuplicateEmailException.class,
                 () -> userService.registerUser("a", "a", "akos@example.com"));
         assertEquals(1, userService.getUserCount());
     }
@@ -69,7 +71,7 @@ public class UserServiceTest {
                 "Akos", "Nyitrai", "akos@example.com"
         );
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(DuplicateEmailException.class,
                 () -> userService.registerUser("a", "a", "AKOs@example.com"));
         assertEquals(1, userService.getUserCount());
     }
@@ -121,7 +123,7 @@ public class UserServiceTest {
                 "Akos", "Nyitrai", "akos@example.com"
         );
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(UserNotFoundException.class,
                 () -> userService.getUserById(999L));
     }
 
@@ -150,13 +152,13 @@ public class UserServiceTest {
         userService.deleteUser(registeredUser.getId());
 
         assertThrows(
-                IllegalArgumentException.class,
+                UserNotFoundException.class,
                 () -> userService.getUserById(registeredUser.getId()));
     }
 
     @Test
     void shouldThrowWhenDeletingNonExistingUser() {
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(UserNotFoundException.class,
                 () ->userService.deleteUser(999L));
     }
 
@@ -187,13 +189,13 @@ public class UserServiceTest {
 
     @Test
     void shouldThrowWhenDeactivatingNonExistingUser() {
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(UserNotFoundException.class,
                 () ->  userService.deactivateUser(999L));
     }
 
     @Test
     void shouldThrowWhenActivatingNonExistingUser() {
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(UserNotFoundException.class,
                 () ->  userService.activateUser(999L));
     }
 
@@ -280,11 +282,19 @@ public class UserServiceTest {
                 "akos@example.com"
         );
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(DuplicateEmailException.class,
                 () -> userService.registerUser(
                         "John",
                         "Doe",
                         "  akos@example.com  "
                 ));
+    }
+
+    @Test
+    void shouldIncludeUserIdInNotFoundExceptionMessage() {
+        UserNotFoundException exception =
+                assertThrows(UserNotFoundException.class,
+                        () -> userService.getUserById(999L));
+        assertEquals("User with ID 999 was not found.", exception.getMessage());
     }
 }
