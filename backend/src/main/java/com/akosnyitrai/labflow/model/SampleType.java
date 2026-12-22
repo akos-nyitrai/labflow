@@ -4,20 +4,23 @@ public class SampleType {
     private final Long id;
     private String name;
     private boolean batchNumberRequired;
-    private boolean active = true;
+    private boolean active;
 
     public SampleType(Long id, String name, boolean batchNumberRequired) {
         this.id = id;
         this.name = name;
         this.batchNumberRequired  = batchNumberRequired;
+        this.active = true;
     }
 
     public Long getId() {
         return id;
     }
+
     public String getName() {
         return name;
     }
+
     public boolean isBatchNumberRequired() {
         return batchNumberRequired;
     }
