@@ -89,4 +89,12 @@ public class GlobalExceptionHandler {
     ) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "Malformed or unreadable request body.", request);
     }
+
+    @ExceptionHandler(SampleNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleSampleNotFound(
+            SampleNotFoundException exception,
+            HttpServletRequest request
+    ) {
+        return buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request);
+    }
 }
