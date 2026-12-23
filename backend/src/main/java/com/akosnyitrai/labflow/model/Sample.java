@@ -46,9 +46,22 @@ public class Sample {
         this.status = SampleStatus.REGISTERED;
     }
 
+    public Sample(Long id, Sample original) {
+        this.id = id;
+        this.sampleType = original.getSampleType();
+        this.samplingPoint = original.getSamplingPoint();
+        this.batchNumber = original.getBatchNumber();
+        this.sampledAt = original.getSampledAt();
+        this.sampledBy = original.getSampledBy();
+        this.registeredBy = original.getRegisteredBy();
+        this.registeredAt =  original.getRegisteredAt();
+        this.status = original.getStatus();
+    }
+
     public Long getId() {
         return id;
     }
+
     public SampleType getSampleType() {
         return sampleType;
     }
